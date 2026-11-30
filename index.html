@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batman Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080808;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #ffcc00;
+            border-radius: 50%;
+            filter: blur(180px);
+            opacity: 0.12;
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            padding: 35px;
+            background: #111;
+            border: 1px solid #ffcc00;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.15);
+            position: relative;
+        }
+
+        .batman-logo {
+            text-align: center;
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .batman-logo span {
+            color: #ffcc00;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffcc00;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffcc00;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #ffcc00;
+            color: #111;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #ff4444;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #222;
+            color: #ffcc00;
+            border: 1px solid #444;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: #ffcc00;
+            color: #111;
+        }
+
+        #dashboard {
+            display: none;
+            max-width: 500px;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            font-size: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .close-button:hover {
+            background: #ffcc00;
+            color: #111;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            padding: 18px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #ffcc00;
+            color: #111;
+            border-color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .menu a span {
+            font-size: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .batman-logo {
+                font-size: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <div class="container" id="login">
+
+        <button class="back-button"
+                onclick="kembali()"
+                title="Kembali">
+            ←
+        </button>
+
+        <div class="batman-logo">🦇</div>
+
+        <h1>LOGIN</h1>
+        <p class="subtitle">BATMAN ACCESS SYSTEM</p>
+
+        <form onsubmit="login(event)">
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Masukkan username"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <button type="submit">MASUK</button>
+
+            <p class="error" id="error">
+                Username atau password salah,
+                tidak bisa masuk!
+            </p>
+
+        </form>
+
+        <p class="footer">
+            GOTHAM CITY • BATMAN SECURITY
+        </p>
+
+    </div>
+
+    <!-- HALAMAN UTAMA SETELAH LOGIN -->
+    <div class="container" id="dashboard">
+
+        <button class="close-button"
+                onclick="keluar()"
+                title="Kembali ke login">
+            ×
+        </button>
+
+        <div class="batman-logo">🦇</div>
+
+        <div class="welcome">
+            <h2>WELCOME TO GOTHAM</h2>
+            <p>Silakan pilih dokumen yang ingin dibuka.</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="https://canva.link/vqj6np08ccxqrka"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div>
+                    <strong>Surat Lamaran Kerja</strong>
+                    <p style="font-size:12px; margin-top:5px;">
+                        Buka surat lamaran
+                    </p>
+                </div>
+                <span>↗</span>
+            </a>
+
+            <!-- LINK CV WEBSITE TERBARU -->
+            <a href="https://diansoleeh379-del.github.io/Cv---website-new-din/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div>
+                    <strong>CV Website</strong>
+                    <p style="font-size:12px; margin-top:5px;">
+                        Buka CV online
+                    </p>
+                </div>
+                <span>↗</span>
+            </a>
+
+            <a href="https://canva.link/9ofjur1rryf2e8u"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div>
+                    <strong>CV PPTX</strong>
+                    <p style="font-size:12px; margin-top:5px;">
+                        Buka CV presentasi
+                    </p>
+                </div>
+                <span>↗</span>
+            </a>
+
+        </div>
+
+        <p class="footer">
+            BATMAN • PROTECTING GOTHAM
+        </p>
+
+    </div>
+
+    <script>
+        // DATA LOGIN
+        const USERNAME = "yonnazza";
+        const PASSWORD = "y4n_y0n";
+
+        // PROSES LOGIN
+        function login(event) {
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value;
+
+            const password =
+                document.getElementById("password").value;
+
+            const error =
+                document.getElementById("error");
+
+            if (
+                username === USERNAME &&
+                password === PASSWORD
+            ) {
+                document.getElementById("login").style.display =
+                    "none";
+
+                document.getElementById("dashboard").style.display =
+                    "block";
+
+                error.style.display = "none";
+
+                history.pushState(
+                    { halaman: "dashboard" },
+                    "",
+                    "#dashboard"
+                );
+
+            } else {
+                error.style.display = "block";
+            }
+        }
+
+        // KEMBALI KE HALAMAN LOGIN
+        function keluar() {
+            document.getElementById("dashboard").style.display =
+                "none";
+
+            document.getElementById("login").style.display =
+                "block";
+
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+
+            history.replaceState(
+                { halaman: "login" },
+                "",
+                location.pathname
+            );
+        }
+
+        // TOMBOL KEMBALI DI HALAMAN LOGIN
+        function kembali() {
+            if (history.length > 1) {
+                history.back();
+            } else {
+                window.location.href = "about:blank";
+            }
+        }
+
+        // TOMBOL BACK BROWSER
+        window.addEventListener("popstate", function() {
+            document.getElementById("dashboard").style.display =
+                "none";
+
+            document.getElementById("login").style.display =
+                "block";
+
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+        });
+    </script>
+
+</body>
+                      </html>
+                      
